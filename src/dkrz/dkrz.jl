@@ -130,7 +130,7 @@ function dkrz(
         ipnts = ggrd.ipoint
     end
 
-    @info "$(now()) - S2DExploration - Extracting $(uppercase(e5ds.name)) $(evar.name) data in $(egeo.geo.name) (Native T639 Resolution) from $(e5ds.start) to $(e5ds.stop) from the DKRZ Servers"
+    @info "$(modulelog()) - Extracting $(uppercase(e5ds.name)) $(evar.name) data in $(egeo.geo.name) (Native T639 Resolution) from $(e5ds.start) to $(e5ds.stop) from the DKRZ Servers"; flush(stderr)
 
     for idt in dtvec
 
@@ -182,13 +182,18 @@ function dkrz(
     tmat = zeros(npnts,npre,24)
     vmat = zeros(Float32,npnts,npre,24*31)
 
+    evars = Vector{PressureVariable}(undef,npre)
+    for (i,p) in enumerate(pvec)
+        evars[i] = PressureVariable(evar.ID,hPa=p)
+    end
+
     if egeo.isglb
         ipnts = minimum(ggrd.ipoint) : maximum(ggrd.ipoint)
     else
         ipnts = ggrd.ipoint
     end
 
-    @info "$(now()) - S2DExploration - Extracting $(uppercase(e5ds.name)) $(evar.name) data in $(egeo.geo.name) (Native T639 Resolution) from $(e5ds.start) to $(e5ds.stop) from the DKRZ Servers"
+    @info "$(modulelog()) - Extracting $(uppercase(e5ds.name)) $(evar.name) data in $(egeo.geo.name) (Native T639 Resolution) from $(e5ds.start) to $(e5ds.stop) from the DKRZ Servers"; flush(stderr)
 
     for idt in dtvec
 
@@ -197,7 +202,7 @@ function dkrz(
         ndy = daysinmonth(idt)
         ndt = ndy * 24
 
-        if !isfile(e5dfnc(e5ds,evar,egeo,idt)) || overwrite
+        if any(ievar -> !isfile(e5dfnc(e5ds,ievar,egeo,idt)),evars) || overwrite
         
             for iday in 1 : ndy
 
