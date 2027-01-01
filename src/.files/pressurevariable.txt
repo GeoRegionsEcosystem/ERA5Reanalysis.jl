@@ -9,10 +9,10 @@ t,Temperature,K,true,true,false,temperature,t,130,130
 z,Pressure Level Geopotential,m**2 s**-2,true,true,false,geopotential,z,129,129
 d,Divergence,s**-1,true,true,false,divergence,d,155,155
 vo,Vorticity (Relative),s**-1,true,true,false,vorticity,vo,138,138
-pv,Potential Vorticity,K m**-2 kg**-1 s**-1,true,true,false,potential_vorticity,pv,60,60
+pv,Potential Vorticity,K m**2 kg**-1 s**-1,true,true,false,potential_vorticity,pv,60,60
 r,Relative Humidity,%,true,true,false,relative_humidity,r,157,157
 q,Specific Humidity,kg kg**-1,true,true,false,specific_humidity,q,133,133
-cc,Cloud Cover Fraction,%,true,true,false,fraction_of_cloud_cover,cc,248,248
+cc,Cloud Cover Fraction,(0 - 1),true,true,false,fraction_of_cloud_cover,cc,248,248
 ciwc,Specific Cloud Ice Water Content,kg kg**-1,true,true,false,specific_cloud_ice_water_content,ciwc,247,247
 clwc,Specific Cloud Liquid Water Content,kg kg**-1,true,true,false,specific_cloud_liquid_water_content,clwc,246,246
 crwc,Specific Rain Water Content,kg kg**-1,true,true,false,specific_rain_water_content,crwc,75,75
