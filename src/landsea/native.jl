@@ -48,7 +48,7 @@ function getLandSea(
             downloadLandSea(e5ds,ereg)
         end
 
-        gds  = NCDataset(lsmfnc)
+        gds  = NCDataset(glbfnc)
         glon = gds["longitude"][:]
         glat = gds["latitude"][:]
         glsm = nomissing(gds["lsm"][:])
