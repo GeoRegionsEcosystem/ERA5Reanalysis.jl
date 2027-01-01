@@ -45,6 +45,8 @@ function save(
 
     @info "$(modulelog()) - Raw $(uppercase(e5ds.name)) $(evar.name) in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) for $(year(dt)) $(Dates.monthname(dt)) has been saved into $(fnc)."
 
+    flush(stderr)
+
 end
 
 function save(
@@ -94,6 +96,8 @@ function save(
 
     @info "$(modulelog()) - Raw $(uppercase(e5ds.name)) $(evar.name) in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) for $(year(dt)) $(Dates.monthname(dt)) has been saved into $(fnc)."
 
+    flush(stderr)
+
 end
 
 function save(
@@ -141,5 +145,7 @@ function save(
     close(ds)
 
     @info "$(modulelog()) - Raw $(uppercase(e5ds.name)) $(evar.name) in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) for $(year(dt)) $(Dates.monthname(dt)) has been saved into $(fnc)."
+
+    flush(stderr)
 
 end

@@ -23,7 +23,7 @@ function extract(
     plon = plsd.lon; nplon = length(plon)
     plat = plsd.lat; nplat = length(plat)
 
-    @info "$(modulelog()) - Creating RegionGrid for \"$(ereg.ID)\" based on the longitude and latitude vectors of the parent GeoRegion \"$(ereg.geo.parID)\""
+    @info "$(modulelog()) - Creating RegionGrid for \"$(ereg.ID)\" based on the longitude and latitude vectors of the parent GeoRegion \"$(ereg.geo.parID)\""; flush(stderr)
 
     rinfo = RegionGrid(ereg,plon,plat)
     nlon = length(rinfo.ilon)
@@ -45,7 +45,7 @@ function extract(
         NCDatasets.load!(pds[evar.ncID].var,tmat,:,:,1:nt)
         close(pds)
 
-        @info "$(modulelog()) - Extracting the $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) GeoRegion from the $(preg.geo.name) (Horizontal Resolution: $(preg.resolution)) GeoRegion for $(year(dt)) $(Dates.monthname(dt))"
+        @info "$(modulelog()) - Extracting the $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) GeoRegion from the $(preg.geo.name) (Horizontal Resolution: $(preg.resolution)) GeoRegion for $(year(dt)) $(Dates.monthname(dt))"; flush(stderr)
 
         extract!(rmat,tmat,rinfo)
 
@@ -86,7 +86,7 @@ function extract(
     plon = plsd.lon; nplon = length(plon)
     plat = plsd.lat; nplat = length(plat)
 
-    @info "$(modulelog()) - Creating RegionGrid for \"$(sreg.ID)\" based on the longitude and latitude vectors of the parent GeoRegion \"$(ereg.ID)\""
+    @info "$(modulelog()) - Creating RegionGrid for \"$(sreg.ID)\" based on the longitude and latitude vectors of the parent GeoRegion \"$(ereg.ID)\""; flush(stderr)
 
     rinfo = RegionGrid(sreg,plon,plat)
     nlon = length(rinfo.ilon)
@@ -108,7 +108,7 @@ function extract(
         NCDatasets.load!(pds[evar.ncID].var,tmat,:,:,1:nt)
         close(pds)
 
-        @info "$(modulelog()) - Extracting the $(e5ds.name) $(evar.name) data in $(sreg.geo.name) (Horizontal Resolution: $(sreg.resolution)) GeoRegion from the $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) GeoRegion for $(year(dt)) $(Dates.monthname(dt))"
+        @info "$(modulelog()) - Extracting the $(e5ds.name) $(evar.name) data in $(sreg.geo.name) (Horizontal Resolution: $(sreg.resolution)) GeoRegion from the $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) GeoRegion for $(year(dt)) $(Dates.monthname(dt))"; flush(stderr)
 
         extract!(rmat,tmat,rinfo)
 
@@ -156,7 +156,7 @@ function extract(
     plon = plsd.lon; nplon = length(plon)
     plat = plsd.lat; nplat = length(plat)
 
-    @info "$(modulelog()) - Creating vector of RegionGrids based on the longitude and latitude vectors of the parent GeoRegion \"$(ereg.ID)\""
+    @info "$(modulelog()) - Creating vector of RegionGrids based on the longitude and latitude vectors of the parent GeoRegion \"$(ereg.ID)\""; flush(stderr)
 
     rinfo = Vector{RegionGrid}(undef,ngeo)
     for igeo in 1 : ngeo
@@ -185,7 +185,7 @@ function extract(
 
         for igeo = 1 : ngeo
 
-            @info "$(modulelog()) - Extracting the $(e5ds.name) $(evar.name) data in $(sreg[igeo].geo.name) (Horizontal Resolution: $(ereg.resolution)) GeoRegion from the $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) GeoRegion for $(year(dt)) $(Dates.monthname(dt))"
+            @info "$(modulelog()) - Extracting the $(e5ds.name) $(evar.name) data in $(sreg[igeo].geo.name) (Horizontal Resolution: $(ereg.resolution)) GeoRegion from the $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) GeoRegion for $(year(dt)) $(Dates.monthname(dt))"; flush(stderr)
 
             extract!(rmat[igeo],tmat,rinfo[igeo])
 

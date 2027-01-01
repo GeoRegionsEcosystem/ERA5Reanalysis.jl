@@ -76,7 +76,7 @@ function PressureVariable(
 
     isPressureID(ID,path=path)
 
-    if verbose; @info "$(modulelog()) - Retrieving information for the PressureVariable defined by the ID \"$ID\"" end
+    if verbose; @info "$(modulelog()) - Retrieving information for the PressureVariable defined by the ID \"$ID\""; flush(stderr) end
     vlist,flist,plist = listPressures(path); ind = findall(ID.==vlist)[1]
     vtype = replace(flist[ind],".txt"=>"")
     fname = joinpath(plist[ind],flist[ind])
@@ -87,14 +87,14 @@ function PressureVariable(
     hPa = checkPressure(hPa,throw=throw)
 
     if vtype == "pressurevariable"
-        if verbose; @info "$(modulelog()) - The ERA5Variable defined by \"$ID\" is of the PressureVariable type" end
+        if verbose; @info "$(modulelog()) - The ERA5Variable defined by \"$ID\" is of the PressureVariable type"; flush(stderr) end
         an,fc,iv,nc,mars,dkrz = readdlm(fname,',',comments=true,comment_char='#')[ind,[4,5,6,8,9,10]]
         return PressureVariable{ST}(
             ID,long,name * " ($(hPa) hPa)",units,hPa,fname,
             "reanalysis-era5-pressure-levels",an,fc,iv,nc,mars,dkrz
         )
     else
-        if verbose; @info "$(modulelog()) - The ERA5Variable defined by \"$ID\" is of the PressureCustom type" end
+        if verbose; @info "$(modulelog()) - The ERA5Variable defined by \"$ID\" is of the PressureCustom type"; flush(stderr) end
         return PressureCustom{ST}(ID,long,name * " ($(hPa) hPa)",units,hPa,fname,ID)
     end
 
@@ -140,6 +140,7 @@ function PressureVariable(
         error("$(modulelog()) - The PressureVariable \"$(ID)\" has already been defined, please use another identifier.")
     elseif verbose
         @info "$(modulelog()) - Adding the PressureVariable \"$(ID)\" to the list."
+        flush(stderr)
     end
 
     if save

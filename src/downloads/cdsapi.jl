@@ -20,7 +20,7 @@ function retrieve(
     pause :: Real = 1.
 )
 
-    @info "$(now()) - CDSAPI - Sending request to https://cds.climate.copernicus.eu/api/retrieve/v1/processes/$dset/execute ..."
+    @info "$(now()) - CDSAPI - Sending request to https://cds.climate.copernicus.eu/api/retrieve/v1/processes/$dset/execute ..."; flush(stderr)
     response = HTTP.request(
         "POST", ckeys["url"] * "/retrieve/v1/processes/$dset/execute",
         ["PRIVATE-TOKEN" => ckeys["key"], "Content-Type" => "application/json"],

@@ -154,6 +154,8 @@ function deleteERA5Variables(;
 )
 
     @warn "$(modulelog()) - Removing custom ERA5Variable files from $path, all ERA5Variable information saved into these files will be permanently lost."
+    flush(stderr)
+    
     flist = ["singlecustom.txt","pressurecustom.txt"]
     for fname in flist
         rm(joinpath(path,fname),force=true)

@@ -65,7 +65,7 @@ function SingleVariable(
 
     isSingleID(ID,path=path)
 
-    if verbose; @info "$(modulelog()) - Retrieving information for the SingleVariable defined by the ID \"$ID\"" end
+    if verbose; @info "$(modulelog()) - Retrieving information for the SingleVariable defined by the ID \"$ID\""; flush(stderr) end
     vlist,flist,dlist = listSingles(path); ind = findall(ID.==vlist)[1]
     vtype = replace(flist[ind],".txt"=>"")
     fname = joinpath(dlist[ind],flist[ind])
@@ -74,7 +74,7 @@ function SingleVariable(
     ID,name,units,long = readdlm(fname,',',comments=true,comment_char='#')[ind,[1,2,3,7]]
 
     if vtype == "singlevariable"
-        if verbose; @info "$(modulelog()) - The ERA5Variable defined by \"$ID\" is of the SingleVariable type" end
+        if verbose; @info "$(modulelog()) - The ERA5Variable defined by \"$ID\" is of the SingleVariable type"; flush(stderr) end
         an,fc,iv,nc,mars,dkrz = readdlm(fname,',',comments=true,comment_char='#')[ind,[4,5,6,8,9,10]]
         if iszero(dkrz); dkrz = missing end
         return SingleVariable{ST}(
@@ -82,7 +82,7 @@ function SingleVariable(
             "reanalysis-era5-single-levels",an,fc,iv,nc,mars,dkrz
         )
     else
-        if verbose; @info "$(modulelog()) - The ERA5Variable defined by \"$ID\" is of the SingleCustom type" end
+        if verbose; @info "$(modulelog()) - The ERA5Variable defined by \"$ID\" is of the SingleCustom type"; flush(stderr) end
         return SingleCustom{ST}(ID,long,name,units,fname,ID)
     end
 
@@ -123,6 +123,7 @@ function SingleVariable(
         error("$(modulelog()) - The SingleVariable \"$(ID)\" has already been defined,please use another identifier.")
     elseif verbose
         @info "$(modulelog()) - Adding the SingleVariable \"$(ID)\" to the list."
+        flush(stderr)
     end
 
     if save

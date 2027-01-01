@@ -18,6 +18,7 @@ function timeseries(
     summask = sum(wgtmask)
 
     @info "$(modulelog()) - Preallocating data arrays for the analysis of data in the $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) Region ..."
+    flush(stderr)
 
     tmpdata = zeros(Float32,nlon,nlat,744)
     totts = zeros(Float32,ndt)
@@ -28,6 +29,7 @@ function timeseries(
 
         if verbose
             @info "$(modulelog()) - Loading $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(dt)) $(monthname(dt)) ..."
+            flush(stderr)
         end
         ndy = daysinmonth(dt)
         nt  = ndy * 24
@@ -38,6 +40,7 @@ function timeseries(
 
         if verbose
             @info "$(modulelog()) - Finding latitude-weighted domain-mean of $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(dt)) $(monthname(dt)) and allocating into timeseries vector ..."
+            flush(stderr)
         end
         ii = Dates.value(dt-dtbeg) * 24
         for it = 1 : nt
@@ -99,6 +102,7 @@ function timeseries(
     summask = sum(wgtmask)
 
     @info "$(modulelog()) - Preallocating data arrays for the analysis of data in the $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) Region ..."
+    flush(stderr)
 
     tmpdata = zeros(Float32,nlon,nlat,744)
     totts = zeros(Float32,ndt)
@@ -109,6 +113,7 @@ function timeseries(
 
         if verbose
             @info "$(modulelog()) - Loading $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(dt)) $(monthname(dt)) ..."
+            flush(stderr)
         end
         ndy = daysinmonth(dt)
         nt  = ndy * 24
@@ -118,6 +123,7 @@ function timeseries(
 
         if verbose
             @info "$(modulelog()) - Finding latitude-weighted domain-mean of $(e5ds.name) $(evar.name) data in $(sgeo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(dt)) $(monthname(dt)) and allocating into timeseries vector ..."
+            flush(stderr)
         end
 
         ii = Dates.value(dt-dtbeg) * 24

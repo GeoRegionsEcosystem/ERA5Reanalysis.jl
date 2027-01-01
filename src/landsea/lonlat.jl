@@ -40,11 +40,11 @@ function getLandSea(
 
     if !isfile(lsmfnc)
 
-        @info "$(modulelog()) - The ERA5 Land-Sea mask dataset for the \"$(ereg.ID)\" ERA5LonLat is not available, extracting from Global ERA5 Land-Sea mask dataset ..."
+        @info "$(modulelog()) - The ERA5 Land-Sea mask dataset for the \"$(ereg.ID)\" ERA5LonLat is not available, extracting from Global ERA5 Land-Sea mask dataset ..."; flush(stderr)
 
         glbfnc = joinpath(e5ds.emask,"emask-GLBx$(@sprintf("%.2f",ereg.resolution)).nc")
         if !isfile(glbfnc)
-            @info "$(modulelog()) - The Global ERA5 Land-Sea mask dataset is not available, downloading from the Climate Data Store ..."
+            @info "$(modulelog()) - The Global ERA5 Land-Sea mask dataset is not available, downloading from the Climate Data Store ..."; flush(stderr)
             downloadLandSea(e5ds,ereg)
         end
 
@@ -57,7 +57,7 @@ function getLandSea(
 
         ggrd = RegionGrid(ereg,glon,glat)
 
-        @info "$(modulelog()) - Extracting regional ERA5 Land-Sea mask for the \"$(ereg.ID)\" ERA5LonLat from the Global ERA5 Land-Sea mask dataset ..."
+        @info "$(modulelog()) - Extracting regional ERA5 Land-Sea mask for the \"$(ereg.ID)\" ERA5LonLat from the Global ERA5 Land-Sea mask dataset ..."; flush(stderr)
         roro = extract(goro,ggrd)
         rlsm = extract(glsm,ggrd)
         
@@ -81,6 +81,7 @@ function getLandSea(
         close(lds)
 
         @info "$(modulelog()) - Retrieving the regional ERA5 Land-Sea mask for the \"$(ereg.ID)\" ERA5LonLat ..."
+        flush(stderr)
 
         return LandSeaTopo(lon,lat,lsm,oro/Float32(9.80665))
 

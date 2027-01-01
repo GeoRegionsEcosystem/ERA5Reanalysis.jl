@@ -24,6 +24,7 @@ function hourly2monthly(
             idt = Date(year(dt),imo)
             if verbose
                 @info "$(modulelog()) - Loading $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(idt)) $(monthname(idt)) ..."
+                flush(stderr)
             end
             nhr = daysinmonth(idt) * 24; if !dosum; fac = 1; else; fac = nhr end
             ds  = read(e5ds,evar,ereg,idt,quiet=true)
@@ -32,8 +33,10 @@ function hourly2monthly(
             if verbose
                 if !dosum
                     @info "$(modulelog()) - Performing daily-averaging on $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(idt)) $(monthname(idt)) ..."
+                    flush(stderr)
                 else
                     @info "$(modulelog()) - Performing daily summation on $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(idt)) $(monthname(idt)) ..."
+                    flush(stderr)
                 end
             end
             for ilat = 1 : nlat, ilon = 1 : nlon

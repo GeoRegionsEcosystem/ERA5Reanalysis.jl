@@ -61,6 +61,7 @@ function smoothing(
     ndt  = ntimesteps(e5ds)
 
     @info "$(modulelog()) - Preallocating data arrays for the analysis of data in the $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) Region ..."
+    flush(stderr)
 
     tmpdata  = zeros(Float32,nlon,nlat,ndt+buffer_time*2)
     shftlon  = zeros(Float32,nlon,nlat,(2*buffer_lon+1))
@@ -97,6 +98,7 @@ function smoothing(
             flush(stderr)
 
             @info "$(modulelog()) - Performing $hours-hour temporal smoothing on $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(dt)) $(monthname(dt)) ..."
+            flush(stderr)
             for ihr = 1 : nhr, ilat = 1 : nlat, ilon = 1 : nlon
                 for ii = 0 : (buffer_time*2)
                     smthii[ii+1] = tmpdata[ilon,ilat,ihr+ii] * weights_time[ii+1]
@@ -118,6 +120,7 @@ function smoothing(
 
         if spatial
             @info "$(modulelog()) - Performing spatial smoothing ($(@sprintf("%.2f",smoothlon))x$(@sprintf("%.2f",smoothlat))) on $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(dt)) $(monthname(dt)) ..."
+            flush(stderr)
             for ihr = 1 : nhr
 
                 if !iszero(buffer_lat)
@@ -163,6 +166,7 @@ function smoothing(
 
             if verbose
                 @info "$(modulelog()) - Setting edges to NaN because we used cyclical circshift to do spatial smoothing, which doesn't make sense if boundaries are not periodic ..."
+                flush(stderr)
             end
             if !iszero(buffer_lon) && (mod(ereg.geo.E,360)!==mod(ereg.geo.W,360))
                 for ihr = 1 : nhr, ilat = 1 : nlat, ilon = 1 : buffer_lon
@@ -244,6 +248,7 @@ function smoothing(
     ndt  = ntimesteps(e5ds)
 
     @info "$(modulelog()) - Preallocating data arrays for the analysis of data in the $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) Region ..."
+    flush(stderr)
 
     tmpdata  = zeros(Float32,nlon,nlat,ndt+buffer_time*2)
     shftlon  = zeros(Float32,nlon,nlat,(2*buffer_lon+1))
@@ -282,6 +287,7 @@ function smoothing(
             flush(stderr)
 
             @info "$(modulelog()) - Performing $days-day temporal smoothing on $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(dt)) $(monthname(dt)) ..."
+            flush(stderr)
             for idy = 1 : ndy, ilat = 1 : nlat, ilon = 1 : nlon
                 for ii = 0 : (buffer_time*2)
                     smthii[ii+1] = tmpdata[ilon,ilat,idy+ii] * weights_time[ii+1]
@@ -300,6 +306,7 @@ function smoothing(
 
         if spatial
             @info "$(modulelog()) - Performing spatial smoothing ($(@sprintf("%.2f",smoothlon))x$(@sprintf("%.2f",smoothlat))) on $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(dt)) $(monthname(dt)) ..."
+            flush(stderr)
             for idy = 1 : ndy
 
                 if !iszero(buffer_lat)
@@ -346,6 +353,7 @@ function smoothing(
 
             if verbose
                 @info "$(modulelog()) - Setting edges to NaN because we used cyclical circshift to do spatial smoothing, which doesn't make sense if boundaries are not periodic ..."
+                flush(stderr)
             end
             if !iszero(buffer_lon) && (mod(ereg.geo.E,360)!==mod(ereg.geo.W,360))
                 for idy = 1 : ndy, ilat = 1 : nlat, ilon = 1 : buffer_lon
@@ -407,6 +415,7 @@ function smoothing(
     ndt  = ntimesteps(e5ds)
 
     @info "$(modulelog()) - Preallocating data arrays for the analysis of data in the $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) Region ..."
+    flush(stderr)
 
     smthdata = zeros(Float32,nlon,nlat,ndt)
     shftlon  = zeros(Float32,nlon,nlat,(2*buffer_lon+1))
@@ -425,6 +434,7 @@ function smoothing(
         flush(stderr)
 
         @info "$(modulelog()) - Performing spatial smoothing ($(@sprintf("%.2f",smoothlon))x$(@sprintf("%.2f",smoothlat))) on $(e5ds.name) $(evar.name) data in $(ereg.geo.name) (Horizontal Resolution: $(ereg.resolution)) during $(year(dt)) $(monthname(dt)) ..."
+        flush(stderr)
         for idt = 1 : ndt
 
             if !iszero(buffer_lat)
@@ -471,6 +481,7 @@ function smoothing(
 
         if verbose
             @info "$(modulelog()) - Setting edges to NaN because we used cyclical circshift to do spatial smoothing, which doesn't make sense if boundaries are not periodic ..."
+            flush(stderr)
         end
         if !iszero(buffer_lon) && (mod(ereg.geo.E,360)!==mod(ereg.geo.W,360))
             for idt = 1 : ndt, ilat = 1 : nlat, ilon = 1 : buffer_lon

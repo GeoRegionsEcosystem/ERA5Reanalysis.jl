@@ -59,7 +59,7 @@ function RegridGrid(
         ez[ipnt] = sind(elat[ipnt])
     end
 
-    @info "$(modulelog()) - Creating a RegridGrid for the $(geo.name) GeoRegion"
+    @info "$(modulelog()) - Creating a RegridGrid for the $(geo.name) GeoRegion"; flush(stderr)
     ind_lon = zeros(Int,npnt)
     ind_lat = zeros(Int,npnt)
     for ipnt = 1 : npnt
