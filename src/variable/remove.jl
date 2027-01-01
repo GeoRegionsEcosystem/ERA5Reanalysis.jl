@@ -10,17 +10,23 @@ Arguments
 """
 function rmSingleID(
     ID :: AbstractString;
-    throw :: Bool = false
+    path  :: AbstractString = pwd(),
+    throw :: Bool = false,
+    verbose :: Bool = false
 )
 
-    if isSingle(ID,throw=false)
-        rm(SingleVariable(ID))
-        @info "$(modulelog()) - Successfully removed the Single-Level variable defined by \"$(ID)\""
+    if isSingleID(ID,path=path,throw=false)
+        rm(SingleVariable(ID,path=path))
+        if verbose
+            @info "$(modulelog()) - Successfully removed the Single-Level variable defined by \"$(ID)\""
+            flush(stderr)
+        end
     else
         if throw
             error("$(modulelog()) - No Single-Level variable defined by \"$(ID)\" exists, please make sure you specified the correct variable ID")
         else
             @warn "$(modulelog()) - No Single-Level variable defined by \"$(ID)\" exists, please make sure you specified the correct variable ID"
+            flush(stderr)
         end
     end
 
@@ -38,16 +44,25 @@ Arguments
 
 - `RegID` : The keyword ID that will be used to identify the Pressure-Level Variable that is to be removed
 """
-function rmPressureID(ID::AbstractString)
+function rmPressureID(
+    ID :: AbstractString;
+    path  :: AbstractString = pwd(),
+    throw :: Bool = false,
+    verbose :: Bool = false
+)
 
-    if isPressure(ID,throw=false)
-        rm(PressureVariable(ID))
-        @info "$(modulelog()) - Successfully removed the Pressure-Level variable defined by \"$(ID)\""
+    if isPressureID(ID,path=path,throw=false)
+        rm(PressureVariable(ID,path=path))
+        if verbose
+            @info "$(modulelog()) - Successfully removed the Pressure-Level variable defined by \"$(ID)\""
+            flush(stderr)
+        end
     else
         if throw
             error("$(modulelog()) - No Pressure-Level variable defined by \"$(ID)\" exists, please make sure you specified the correct variable ID")
         else
             @warn "$(modulelog()) - No Pressure-Level variable defined by \"$(ID)\" exists, please make sure you specified the correct variable ID"
+            flush(stderr)
         end
     end
 
@@ -67,44 +82,46 @@ function rm(
 end
 
 function rm(
-    evar :: SingleCustom;
-    path :: AbstractString = pwd()
+    evar :: SingleCustom
 )
 
-    flines = readlines(joinpath(path,"singlecustom.txt"))
+    fid = evar.path
+    tid = tempname(dirname(fid))
+    flines = readlines(fid)
     nlines = length(flines)
 
-    open("tmp.txt","w") do io
+    open(tid,"w") do io
         for iline = 1 : nlines
-            if !occursin("$(evar.ID),",flines[iline])
+            if !startswith(flines[iline],"$(evar.ID),")
                 write(io,"$(flines[iline])\n")
             end
         end
     end
 
-    mv("tmp.txt",fid,force=true)
+    mv(tid,fid,force=true)
 
     return nothing
 
 end
 
 function rm(
-    evar :: PressureCustom;
-    path :: AbstractString = pwd()
+    evar :: PressureCustom
 )
 
-    flines = readlines(joinpath(path,"pressurecustom.txt"))
+    fid = evar.path
+    tid = tempname(dirname(fid))
+    flines = readlines(fid)
     nlines = length(flines)
 
-    open("tmp.txt","w") do io
+    open(tid,"w") do io
         for iline = 1 : nlines
-            if !occursin("$(evar.ID),",flines[iline])
+            if !startswith(flines[iline],"$(evar.ID),")
                 write(io,"$(flines[iline])\n")
             end
         end
     end
 
-    mv("tmp.txt",fid,force=true)
+    mv(tid,fid,force=true)
 
     return nothing
 

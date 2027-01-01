@@ -56,11 +56,11 @@ function setupERA5Variables(;
 
 end
 
-function readGeoRegions(
+function readERA5Variables(
     fname :: AbstractString
 )
 
-    @info "$(modulelog()) - Importing user-defined GeoRegions from the file $fname directly into the custom lists"
+    @info "$(modulelog()) - Reading a list of user-defined ERA5 variables from the file $fname"; flush(stderr)
 
     vtype  = evarfiletype(fname)
     vlist  = listera5variables(fname); nvar = length(vlist)
@@ -70,16 +70,16 @@ function readGeoRegions(
         evar = Vector{SingleCustom}(undef,nvar)
         for ivar in 1 : nvar
             evar[ivar] = SingleVariable(
-                ID = varray[ivar,1], long = varray[ivar,2],
-                name = varray[ivar,3], units = varray[ivar,4]
+                ID = varray[ivar,1], long = varray[ivar,7],
+                name = varray[ivar,2], units = varray[ivar,3]
             )
         end
     elseif vtype == "PressureCustom"
         evar = Vector{PressureCustom}(undef,nvar)
         for ivar in 1 : nvar
             evar[ivar] = PressureVariable(
-                ID = varray[ivar,1], long = varray[ivar,2],
-                name = varray[ivar,3], units = varray[ivar,4]
+                ID = varray[ivar,1], long = varray[ivar,7],
+                name = varray[ivar,2], units = varray[ivar,3]
             )
         end
     end
@@ -95,7 +95,7 @@ function addERA5Variables(
     verbose   :: Bool = false
 )
 
-    @info "$(modulelog()) - Importing user-defined GeoRegions from the file $fname directly into the custom lists"
+    @info "$(modulelog()) - Importing user-defined ERA5 Variables from the file $fname directly into the custom lists"; flush(stderr)
 
     vtype  = evarfiletype(fname)
     vlist  = listera5variables(fname); nvar = length(vlist)
@@ -103,30 +103,40 @@ function addERA5Variables(
 
     if vtype == "SingleCustom"
         for ivar in 1 : nvar
-            evar = SingleVariable(
-                ID = varray[ivar,1], long = varray[ivar,2],
-                name = varray[ivar,3], units = varray[ivar,4]
-            )
-            if !isSingle(vlist[ivar],path=path,throw=false)
-                add(evar,path=path)
+            if !isSingleID(vlist[ivar],path=path,verbose=verbose,throw=false)
+                add(SingleVariable(
+                    ID = varray[ivar,1], long = varray[ivar,7],
+                    name = varray[ivar,2], units = varray[ivar,3],
+                    path = path, verbose = verbose
+                ),check=false,verbose=verbose)
             elseif overwrite
-                overwrite(evar,path=path)
+                rmSingleID(vlist[ivar],path=path,verbose=verbose)
+                add(SingleVariable(
+                    ID = varray[ivar,1], long = varray[ivar,7],
+                    name = varray[ivar,2], units = varray[ivar,3],
+                    path = path, verbose = verbose
+                ),check=false,verbose=verbose)
             else
-                @warn "$(modulelog()) - The SingleVariable ID \"$(vlist[ivar])\" is already in use and thus cannot be added to singlecustom.txt, please use another ID"
+                @warn "$(modulelog()) - The SingleVariable ID \"$(vlist[ivar])\" is already in use and thus cannot be added to singlecustom.txt, please use another ID"; flush(stderr)
             end
         end
     elseif vtype == "PressureCustom"
         for ivar in 1 : nvar
-            evar = PressureVariable(
-                ID = varray[ivar,1], long = varray[ivar,2],
-                name = varray[ivar,3], units = varray[ivar,4]
-            )
-            if !isPressure(vlist[ivar],path=path,throw=false)
-                add(evar,path=path)
+            if !isPressureID(vlist[ivar],path=path,verbose=verbose,throw=false)
+                add(PressureVariable(
+                    ID = varray[ivar,1], long = varray[ivar,7],
+                    name = varray[ivar,2], units = varray[ivar,3],
+                    path = path, verbose = verbose
+                ),check=false,verbose=verbose)
             elseif overwrite
-                overwrite(evar,path=path)
+                rmPressureID(vlist[ivar],path=path,verbose=verbose)
+                add(PressureVariable(
+                    ID = varray[ivar,1], long = varray[ivar,7],
+                    name = varray[ivar,2], units = varray[ivar,3],
+                    path = path, verbose = verbose
+                ),check=false,verbose=verbose)
             else
-                @warn "$(modulelog()) - The PressureVariable ID \"$(vlist[ivar])\" is already in use and thus cannot be added to pressurecustom.txt, please use another ID"
+                @warn "$(modulelog()) - The PressureVariable ID \"$(vlist[ivar])\" is already in use and thus cannot be added to pressurecustom.txt, please use another ID"; flush(stderr)
             end
         end
     elseif vtype == "PressureLevel"
