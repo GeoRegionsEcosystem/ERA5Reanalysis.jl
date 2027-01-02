@@ -61,7 +61,7 @@ function ERA5Region(
 )
 
     @info "$(modulelog()) - Creating an ERA5Region based on the GeoRegion \"$(geo.ID)\""
-    resolution = regionstep(geo.ID,resolution)
+    resolution = regionstep(resolution)
     if geo.ID == "GLB"; isglb = true; else; isglb = false end
     if mod(geo.E,360) == mod(geo.W,360); is360 = true; else; is360 = false end
 
@@ -118,7 +118,7 @@ function ERA5Region(
 )
 
     @info "$(modulelog()) - Creating an ERA5Region based on the GeoRegion \"$(ID)\""
-    resolution = regionstep(ID,resolution)
+    resolution = regionstep(resolution)
 
     return ERA5Region(
         GeoRegion(ID,path=path),resolution=resolution,native=native,
@@ -128,7 +128,6 @@ function ERA5Region(
 end
 
 function regionstep(
-    ID :: AbstractString,
     resolution  :: Real = 0
 )
 
