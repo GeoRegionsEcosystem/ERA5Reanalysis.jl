@@ -3,20 +3,27 @@
 
 function isequal(
     evar1 :: ERA5Variable,
-    evar2 :: ERA5Variable
+    evar2 :: ERA5Variable;
+    strict :: Bool = false
 )
 
     if typeof(evar1) !== typeof(evar2)
         return false
     elseif (evar1.ID !== evar2.ID) || (evar1.name !== evar2.name)
         return false
-    elseif strict && (evar1.units !== evar2.units)
-        return false
-    elseif !strict && (dimension(evar1.units) !== dimension(evar2.units))
-        return false
-    else
-        return true
+    elseif strict || (evar1.units == evar2.units)
+        return evar1.units == evar2.units
     end
+
+    u1 = string2unit(evar1.units)
+    u2 = string2unit(evar2.units)
+
+    # Units that Unitful cannot parse can only be compared as strings, which differ here
+    if (u1 isa AbstractString) || (u2 isa AbstractString)
+        return false
+    end
+
+    return dimension(u1) == dimension(u2)
 end
 
 """
@@ -48,7 +55,7 @@ function isSingleID(
     verbose :: Bool = false
 )
 
-    if verbose; @info "$(modulelog()) - Checking if the SingleVariable ID \"$ID\" is in use" end
+    if verbose; @info "$(modulelog()) - Checking if the SingleVariable ID \"$ID\" is in use"; flush(stderr) end
 
     vlist,_ = listSingles(path)
 
@@ -57,10 +64,11 @@ function isSingleID(
             error("$(modulelog()) - \"$(ID)\" is not a valid SingleVariable identifier, use the function SingleVariable() or SingleCustom() to add this ERA5Variable to the list.")
         else
             @warn "$(modulelog()) - \"$(ID)\" is not a valid SingleVariable identifier, use the function SingleVariable() or SingleCustom() to add this ERA5Variable to the list."
+            flush(stderr)
             return false
         end
     else
-        if verbose; @info "$(modulelog()) - The SingleVariable ID \"$ID\" is already in use" end
+        if verbose; @info "$(modulelog()) - The SingleVariable ID \"$ID\" is already in use"; flush(stderr) end
         return true
     end
 
@@ -99,6 +107,7 @@ function isPressureID(
 
     if verbose
         @info "$(modulelog()) - Checking if the PressureVariable ID \"$ID\" is in use"
+        flush(stderr)
     end
 
     vlist,_,_ = listPressures(path)
@@ -108,10 +117,11 @@ function isPressureID(
             error("$(modulelog()) - \"$(ID)\" is not a valid PressureVariable identifier, use the function PressureCustom() to add this ERA5Variable to the list.")
         else
             @warn "$(modulelog()) - \"$(ID)\" is not a valid PressureVariable identifier, use the function PressureCustom() to add this ERA5Variable to the list."
+            flush(stderr)
             return false
         end
     else
-        if verbose; @info "$(modulelog()) - The PressureVariable ID \"$ID\" is already in use" end
+        if verbose; @info "$(modulelog()) - The PressureVariable ID \"$ID\" is already in use"; flush(stderr) end
         return true
     end
 

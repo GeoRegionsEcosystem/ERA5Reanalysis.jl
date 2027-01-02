@@ -46,6 +46,8 @@ export
         isinERA5Region, coordERA5Region, RegionGrid,
         RegridGrid, native2lonlat, native2lonlat!,
 
+        ERA5Units,
+
         LandSea,
         getLandSea, downloadLandSea,
 
@@ -133,6 +135,8 @@ eradir = joinpath(@__DIR__,".files")
 
 function __init__()
 
+    Unitful.register(ERA5Units)
+
     fcdsapi = joinpath(homedir(),".cdsapirc")
     if !isfile(fcdsapi)
         @warn "$(modulelog()) - No .cdsapirc file exists, please follow the instructions on the Climate Data Store to find your key and set up the .cdsapirc file using the function addCDSAPIkey() ..."
@@ -141,6 +145,8 @@ function __init__()
 end
 
 ## Including other files in the module
+
+include("units.jl")
 
 include("dataset/dataset.jl")
 include("dataset/show.jl")
